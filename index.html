@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Última Frecuencia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="juego"></canvas>
+
+  <div id="hud">
+    <div class="vida"><span id="vida"></span></div>
+    <p class="arma"><b id="arma">Fusil</b> <span id="mun">30 / 90</span></p>
+    <p class="marcador">Oleada <b id="oleada">1</b> &nbsp; Bajas <b id="bajas">0</b></p>
+  </div>
+
+  <aside id="radio">
+    <header>
+      <span id="luz" class="apagada"></span>
+      <div>
+        <strong>Radio de campaña</strong>
+        <small id="suministro">Suministros listos</small>
+      </div>
+      <select id="modelo" title="Modelo de Ollama"></select>
+    </header>
+    <div id="mensajes" aria-live="polite"></div>
+    <form id="radio-form" autocomplete="off">
+      <input id="entrada" type="text" placeholder="Pide ayuda a la base…" maxlength="240">
+      <button type="submit">Transmitir</button>
+    </form>
+    <p class="ayuda">Enter para hablar, Esc para volver al juego</p>
+  </aside>
+
+  <section id="inicio" class="pantalla">
+    <div>
+      <h1>Última Frecuencia</h1>
+      <p>Los muertos no se detienen. Tienes un arma, una linterna y una radio con alguien al otro lado.</p>
+      <ul>
+        <li>W A S D para moverte</li>
+        <li>Ratón para apuntar y clic para disparar</li>
+        <li>R recarga, 1 fusil, 2 escopeta</li>
+        <li>Enter abre la radio: pide consejo o suministros a Base Alfa</li>
+      </ul>
+      <button id="comenzar">Salir al campo</button>
+      <small>La radio necesita Ollama encendido en este equipo.</small>
+    </div>
+  </section>
+
+  <section id="fin" class="pantalla oculta">
+    <div>
+      <h1>Te alcanzaron</h1>
+      <p id="resumen"></p>
+      <button id="reintentar">Intentarlo otra vez</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
